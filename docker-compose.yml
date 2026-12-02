@@ -36,9 +36,12 @@ services:
   node-exporter:
     image: prom/node-exporter:latest
     container_name: node-exporter
-    restart: always
-    ports:
-      - "9100:9100"
+    pid: host
+    command:
+      - "--path.rootfs=/host"
+    volumes:
+      - "/:/host:ro,rslave"
+    restart: unless-stopped
 
   prometheus:
     image: prom/prometheus:latest

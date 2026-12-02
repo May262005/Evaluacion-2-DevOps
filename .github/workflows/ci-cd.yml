@@ -84,11 +84,15 @@ jobs:
       - name: Enviar logs de pruebas a OpenObserve
         if: always()
         run: |
+          OK=$(grep -c '✓' playwright.log 2>/dev/null || true)
+          FAIL=$(grep -c '✘' playwright.log 2>/dev/null || true)
           {
             echo "RESUMEN DE PRUEBAS"
             echo "Job: ${{ job.status }}"
             echo "Pytest (backend) exit code: ${{ steps.pytest.outputs.exit || 'no se ejecuto' }}"
             echo "Playwright (frontend) exit code: ${{ steps.e2e.outputs.exit || 'no se ejecuto' }}"
+            echo "Playwright pasaron: ${OK:-0}"
+            echo "Playwright fallaron: ${FAIL:-0}"
           } > resumen.log
           bash .github/scripts/send_oo.sh "resumen" "${{ job.status }}" resumen.log
           bash .github/scripts/send_oo.sh "pytest-backend" "exit=${{ steps.pytest.outputs.exit }}" pytest.log
