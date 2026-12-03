@@ -31,7 +31,7 @@ def on_startup():
 
 @app.get("/")
 def root():
-    return {"message": "Guitar Store API funcionando"}
+    return {"message": "Guitar Store API funcionando UTEQ"}
 
 
 # ---------- AUTH ----------
